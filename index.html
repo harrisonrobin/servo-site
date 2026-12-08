@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servo — Home &amp; Privacy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 22px 80px;
+    }
+    h1 { font-size: 2rem; margin-bottom: .25rem; }
+    h2 { margin-top: 2.4rem; font-size: 1.25rem; }
+    p, li { color: #333; }
+    .tag { color: #666; margin-top: 0; }
+    code { background: #f1f1f1; padding: .1em .35em; border-radius: 4px; }
+    footer { margin-top: 3rem; color: #666; font-size: .9rem; }
+    @media (prefers-color-scheme: dark) {
+      p, li { color: #ddd; }
+      .tag, footer { color: #aaa; }
+      code { background: #2a2a2a; }
+      a { color: #8ab4f8; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Servo</h1>
+  <p class="tag">A personal, readiness-aware task scheduler.</p>
+
+  <p>
+    Servo runs on hardware the owner controls. It reads calendar commitments,
+    schedules the owner's own tasks around them, and can display the resulting
+    agenda on a paired smartwatch. There is no Servo-hosted service and no
+    account with Servo.
+  </p>
+
+  <h2>Privacy policy</h2>
+  <p><strong>Last updated:</strong> 8 December 2026.</p>
+
+  <h3>What Servo accesses</h3>
+  <ul>
+    <li>
+      <strong>Google Calendar (read-only).</strong> With the
+      <code>calendar.readonly</code> scope, Servo reads event summaries, times,
+      locations and descriptions from the calendars the owner selects, so it
+      can treat those events as fixed commitments when scheduling.
+    </li>
+    <li>
+      <strong>Optional health and task data.</strong> The owner may connect a
+      Zepp/Amazfit watch or enter tasks. Those signals are used only to plan
+      the owner's day and to derive readiness.
+    </li>
+  </ul>
+
+  <h3>How the data is used and stored</h3>
+  <ul>
+    <li>Calendar events are imported as local commitments and stored on the
+      owner's device or self-hosted daemon, alongside the task schedule.</li>
+    <li>The OAuth refresh token is stored locally in a file readable only by
+      the owner's account (<code>servo.json</code> or the Google Cloud CLI's
+      application-default credentials).</li>
+    <li>Servo does not upload the owner's calendar or task database to any
+      Servo-operated server.</li>
+  </ul>
+
+  <h3>Third parties</h3>
+  <ul>
+    <li>Google Calendar data is obtained directly from Google's Calendar API
+      and stays on the owner's device.</li>
+    <li>If the owner enables task enrichment, task text (which may include an
+      imported event title) is sent to Google's Gemini API. This is optional
+      and disabled when no Gemini key is configured.</li>
+    <li>If the owner enables Zepp health sync, health data is read from Zepp's
+      own cloud API using the owner's credentials.</li>
+    <li>Servo does not sell data, serve ads, or share data with any other third
+      party.</li>
+  </ul>
+
+  <h3>Retention and deletion</h3>
+  <ul>
+    <li>Data remains until the owner deletes the local data directory or
+      database files.</li>
+    <li>Access can be revoked at any time from the Google Account
+      <em>Security &rarr; Third-party apps &amp; services</em> page.</li>
+  </ul>
+
+  <h3>Security</h3>
+  <p>
+    The daemon binds to the local machine or to the owner's private network and
+    requires a bearer token when exposed beyond loopback. Credentials are kept
+    in owner-readable files.
+  </p>
+
+  <h3>Contact</h3>
+  <p>
+    Questions or deletion requests:
+    <a href="mailto:noirsanguine@gmail.com">noirsanguine@gmail.com</a>.
+  </p>
+
+  <footer>
+    This page is the application home page and privacy policy for the Servo
+    Google Calendar integration. It uses no cookies, analytics or tracking.
+  </footer>
+</body>
+</html>
